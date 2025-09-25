@@ -1,14 +1,11 @@
 import React from "react";
 import Footer from "./Footer";
 import Header from "./Header";
-// import { Outlet } from "react-router-dom";
 function Layout({children}){
     return(
         <>
-
         <Header/>
-        <div>{children}</div>
-        {/* <Outlet></Outlet> */}
+        <main>{children}</main>
         <Footer></Footer>
         </>
     )

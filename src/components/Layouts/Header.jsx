@@ -1,13 +1,14 @@
-import React,{useState} from "react";
+import React,{useContext, useState} from "react";
 import "../../styles/HeaderStyle.css";
 import Logo from "../../assets/logo/logo.png";
 import  {Link} from "react-router-dom";
 import 'bootstrap/dist/css/bootstrap.min.css';
 import 'bootstrap/dist/js/bootstrap.bundle.min.js';
+import { CartContext } from "../CartContext";
 
 function Header(){
   const[nav,setNav]=useState(false);
-
+  const{cartItems}=useContext(CartContext);
   //scroll navbar
   const changeValueOnScroll=()=>{
     const scrollValue=document.documentElement.scrollTop;
@@ -30,26 +31,6 @@ function Header(){
     </button>
     <div class="collapse navbar-collapse" id="navbarNav">
       <ul class="navbar-nav ms-auto">
-        {/* <li class="nav-item">
-          <a class="nav-link" aria-current="page" as={Link} to="/">Home</a>
-        </li>
-        <li class="nav-item">
-          <a class="nav-link" as={Link} to="/about">About</a>
-        </li>
-        <li class="nav-item">
-          <a class="nav-link" as={Link} to="/menu">Our Menu</a>
-        </li>
-        <li class="nav-item">
-          <a class="nav-link" as={Link} to="/shop">Shop</a>
-        </li>
-        <li class="nav-item">
-          <a class="nav-link" as={Link} to="/blog">Blog</a>
-        </li>
-        <li class="nav-item">
-          <a class="nav-link" as={Link} to="/contact">Contact</a>
-        </li> */}
-
-
         <li className="nav-item">
   <Link className="nav-link" aria-current="page" to="/">
     Home
@@ -66,11 +47,6 @@ function Header(){
   </Link>
 </li>
 <li className="nav-item">
-  <Link className="nav-link" to="/shop">
-    Shop
-  </Link>
-</li>
-<li className="nav-item">
   <Link className="nav-link" to="/blog">
     Blog
   </Link>
@@ -80,18 +56,13 @@ function Header(){
     Contact
   </Link>
 </li>
-
-
-
-
-
         <li class="cart nav-item">
-            <a class="nav-link">
-                <div className="cart">
-            <i class="bi bi-bag fs-5"></i>
-            <em className="roundpoint">2</em>
-          </div>
-            </a>
+            <Link className="nav-link" to="/cart">
+    <div className="cart">
+      <i className="bi bi-bag fs-5"></i>
+      <em className="roundpoint">2</em>
+    </div>
+  </Link>
         </li>
         
       </ul>
